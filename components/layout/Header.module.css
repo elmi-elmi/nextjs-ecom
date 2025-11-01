@@ -1,0 +1,70 @@
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-basis: 40%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logoIcon {
+    font-size: 1.5rem;
+    color: #111827;
+}
+
+.logoText {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #111827;
+}
+
+.searchInput {
+    flex: 1;
+    max-width: 400px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navLink {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.95rem;
+}
+@media (max-width: 768px) {
+    .logo, .navLink {
+        display: none;
+    }
+
+    .search{
+        flex-basis: 80%;
+    }
+}

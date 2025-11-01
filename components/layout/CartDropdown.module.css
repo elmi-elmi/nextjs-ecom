@@ -1,0 +1,126 @@
+.cartTrigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cartCount {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: red;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 9999px;
+    padding: 2px 5px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.dropdown {
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 0.75rem;
+}
+
+.empty {
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+    padding: 2rem 0;
+    font-size: 0.9rem;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid hsl(var(--border));
+    padding-bottom: 0.5rem;
+}
+
+.image {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.name {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.price {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.qtyBtn {
+    background: hsl(var(--accent));
+    border: none;
+    border-radius: 0.25rem;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.qtyBtn:hover {
+    background: hsl(var(--primary) / 0.15);
+}
+
+.quantity {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.footer {
+    border-top: 1px solid hsl(var(--border));
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.checkoutBtn {
+    width: 100%;
+    /*background: hsl(var(--primary));*/
+    color: white;
+}
