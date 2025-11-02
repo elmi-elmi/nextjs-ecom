@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## nextjs-ecom
 
-## Getting Started
+This is a small e-commerce demo built with Next.js (App Router), React, Tailwind CSS and React Query.
+## Lighthouse score
 
-First, run the development server:
+Lighthouse scores for the demo (screenshot included):
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Performance: 98
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+![Lighthouse score](public/score.png)
+## Project structure (short)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/` - Next.js App Router pages and server components. Contains `page.tsx`, product pages and API routes under `app/api`.
+- `components/` - UI and feature components (layout, product list, product detail, header, cart, etc.).
+- `hooks/` - Custom React hooks and data-fetching helpers (uses `@tanstack/react-query`).
+- `lib/` - Small helpers, mock data and i18n utilities.
+- `schemas/` - Zod schemas and TypeScript types for API responses and product shapes.
+- `public/` - Static assets (including the Lighthouse screenshot `public/score.png`).
+- `store/`, `types/` - client state (cart) and shared types.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Files you will likely look at first:
 
-## Learn More
+- `app/page.tsx` - Home page; server-prefetches product list and hydrates React Query state.
+- `app/products/[id]/page.tsx` - Product detail page generated statically from local mock data.
+- `app/api/products/route.ts` - API route that returns paginated mock products.
+- `hooks/use-products.ts` and `hooks/use-product.ts` - React Query hooks used by the UI.
 
-To learn more about Next.js, take a look at the following resources:
+## Data fetching strategy (why this approach)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project uses a mix of server-side prefetching, client-side hydration, and static generation where it makes sense:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Product list (home): The home page (`app/page.tsx`) is a server component that prefetches the product list using React Query's `prefetchInfiniteQuery`. The fetch used by `hooks/fetchProducts` sets `cache: 'no-store'`, which forces fresh data on each request. This gives the UX benefit of server-side rendering (fast first contentful paint and SEO-friendly HTML) while still providing hydrated client-side React Query behavior (infinite scroll and caching) via `HydrationBoundary`.
 
-## Deploy on Vercel
+  Why this choice: the product listing is dynamic and needs to reflect changes quickly during development/demo runs, so we prefer a server-prefetch + client hydration approach. It combines good SEO, fast time-to-first-byte (server-rendered HTML), and interactive client-side features.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Product detail pages: These pages use `generateStaticParams` and local `getMockProducts()` to pre-generate product pages at build time (SSG). This is a good fit because product data here comes from local mock data and does not change often in this demo. Static generation gives the best performance and caching characteristics for detail pages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  Why this choice: product detail pages are ideal candidates for SSG when data is stable — it gives maximum performance and small deployment cost.
+
+- API routes & client hooks: There is a small API under `app/api/products/route.ts` that returns paginated mock products. React Query hooks in `hooks/` call these endpoints; server-side code also calls the same API (via `fetchProducts`) so the app behavior stays consistent between server and client.
+
+Notes on ISR/SSR/SSG:
+
+- SSG (Static Site Generation) is used for product detail pages via `generateStaticParams`.
+- The home listing behaves like server-side rendering (SSR) because fetch requests use `no-store`, forcing fresh data per request; you can change the cache/revalidate strategy if you want ISR or more aggressive caching.
+
+If you want to switch to ISR (Incremental Static Regeneration) for the listing, update the fetch options or add a `revalidate` value where you fetch server-side (for example, use `fetch('/api/..', { next: { revalidate: 60 }})` or remove `no-store` and add appropriate `revalidate` configs). That will let pages be statically served and regenerated in the background.
+
+
+
+## Quick start
+
+- Install dependencies:
+
+  npm install
+
+- Run in development mode:
+
+  npm run dev
+
+- Build for production:
+
+  npm run build
+
+After building you can run the production server with:
+
+  npm start
+
