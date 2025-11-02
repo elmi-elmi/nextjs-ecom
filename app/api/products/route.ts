@@ -12,7 +12,7 @@ const mockProducts: Product[] = getMockProducts()
 export async function GET(request: NextRequest) {
     try {
         const searchParams = request.nextUrl.searchParams;
-        const page = parseInt(searchParams.get('page') || '12', 10);
+        const page = parseInt(searchParams.get('page') || '1', 10);
 
         if (page < 1) {
             return NextResponse.json(

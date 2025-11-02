@@ -33,12 +33,15 @@ export default function CartDropdown() {
                     <div className={styles.items}>
                         {items.map((item) => (
                             <div key={item.id} className={styles.item}>
-                                <Image
-                                    src={item.imageUrl} alt={item.name} className={styles.image}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 50vw"
-                                    priority
-                                />
+                                <div className={"relative size-8"}>
+                                    <Image
+                                        src={item.imageUrl} alt={item.name} className={styles.image}
+                                        fill
+                                        sizes="(max-width: 768px) 2rem, 2rem"
+                                        priority
+                                    />
+                                </div>
+
 
                                 <div className={styles.details}>
                                     <div className={styles.name}>{item.name}</div>

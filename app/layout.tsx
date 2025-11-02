@@ -2,9 +2,9 @@ import type {Metadata, Viewport} from 'next';
 import { Vazirmatn } from 'next/font/google';
 
 import './globals.css';
+import {t} from "@/lib/i18n";
 import {Providers} from "@/providers/Providers";
 import Header from "@/components/layout/Header";
-import {t} from "@/lib/i18n";
 
 const vazirmatn = Vazirmatn({
     subsets: ['arabic'],

@@ -54,7 +54,6 @@ export const ProductList = () => {
                     <ProductCard
                         key={product.id}
                         product={product}
-                        isFirstRow = {index < 12}
                     />
                 ))}
             </div>

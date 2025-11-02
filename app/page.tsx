@@ -1,8 +1,10 @@
+
+
+import {t} from "@/lib/i18n";
 import type { Metadata } from 'next';
 import {fetchProducts} from "@/hooks/use-products";
 import {dehydrate, HydrationBoundary, QueryClient} from "@tanstack/react-query";
 import { ProductList } from '@/components/products/ProductList';
-import {t} from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: t('metadata.home.title') ,
