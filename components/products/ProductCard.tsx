@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { formatPrice } from '@/lib/utils';
-import styles from './ProductCard.module.css';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Product } from '@/schemas/product.schema';
+import { formatPrice } from '@/lib/utils';
+import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
     product: Product;
@@ -22,14 +22,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                             src={product.imageUrl}
                             alt={product.name}
                             fill
-                            sizes="(max-width: 768px) 80vw, (max-width: 1200px) 33vw, 25vw"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             className={styles.image}
-                            priority={true}
-                            fetchPriority={"high"}
+                            loading="lazy"
                         />
                     </div>
                     <div className={styles.content}>
-                        <h2 className={styles.title}>{product.name}</h2>
+                        <h3 className={styles.title}>{product.name}</h3>
                         <p className={styles.price}>
                             {formatPrice(product.price)} تومان
                         </p>
